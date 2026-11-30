@@ -131,6 +131,9 @@ function Notifications() {
   );
 
   const readCount = notifications.length - unreadCount;
+  const savedUnreadCount = notifications.filter(
+  (item) => item.source !== "automatic" && !item.isRead
+).length;
 
   const filteredNotifications = useMemo(() => {
     return notifications.filter((notification) => {
@@ -150,62 +153,36 @@ function Notifications() {
     });
   }, [notifications, activeFilter, search]);
 
-  const markAsRead = async (notification) => {
-    const id = getNotificationId(notification);
-
-    if (!id || notification.isRead) return;
-
-    try {
-      setActionLoading(String(id));
-
-      await API.patch(`/notifications/${id}/read`);
-
-      setNotifications((previous) =>
-        previous.map((item) =>
-          getNotificationId(item) === id
-            ? { ...item, isRead: true }
-            : item
-        )
-      );
-
-      toast.success("Notification marked as read.");
-    } catch (error) {
-      console.error("Mark read error:", error);
-      toast.error(
-        error.response?.data?.message ||
-          "Unable to update notification."
-      );
-    } finally {
-      setActionLoading("");
-    }
-  };
-
   const markAllAsRead = async () => {
-    if (unreadCount === 0) {
-      toast.success("All notifications are already read.");
-      return;
-    }
+  if (savedUnreadCount === 0) {
+    toast.success("No unread saved notifications.");
+    return;
+  }
 
-    try {
-      setActionLoading("all");
+  try {
+    setActionLoading("all");
 
-      await API.patch("/notifications/read-all");
+    await API.patch("/notifications/read-all");
 
-      setNotifications((previous) =>
-        previous.map((item) => ({ ...item, isRead: true }))
-      );
+    setNotifications((previous) =>
+      previous.map((item) =>
+        item.source !== "automatic"
+          ? { ...item, isRead: true }
+          : item
+      )
+    );
 
-      toast.success("All notifications marked as read.");
-    } catch (error) {
-      console.error("Mark all read error:", error);
-      toast.error(
-        error.response?.data?.message ||
-          "Unable to mark all notifications as read."
-      );
-    } finally {
-      setActionLoading("");
-    }
-  };
+    toast.success("All saved notifications marked as read.");
+  } catch (error) {
+    console.error("Mark all read error:", error);
+    toast.error(
+      error.response?.data?.message ||
+        "Unable to mark all notifications as read."
+    );
+  } finally {
+    setActionLoading("");
+  }
+};
 
   const deleteNotification = async (id) => {
     if (!id) return;
@@ -366,7 +343,7 @@ function Notifications() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={markAllAsRead}
-              disabled={unreadCount === 0 || actionLoading !== ""}
+              disabled={savedunreadCount === 0 || actionLoading !== ""}
               className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-50"
             >
               <CheckCheck size={16} />
