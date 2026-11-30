@@ -512,12 +512,12 @@ function Notifications() {
                         </span>
                       )}
                     
-                      {notification.link && (
-                        <span className="flex items-center gap-1 text-blue-600">
-                          View details
-                          <ExternalLink size={12} />
-                        </span>
-                      )}
+                      {(notification.applyUrl || notification.link) && (
+                      <span className="flex items-center gap-1 text-blue-600">
+                        Apply Now
+                        <ExternalLink size={12} />
+                      </span>
+                    )}
                     </div>
                   </button>
 
