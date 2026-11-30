@@ -38,19 +38,31 @@ const getNotificationIcon = (type) => {
   return Info;
 };
 
-const getNotificationColor = (type) => {
-  const normalized = String(type || "").toLowerCase();
+const getNotificationColor = (notification) => {
+  const status = notification.status;
 
-  if (normalized.includes("job"))
+  if (status === "recent")
     return "bg-blue-50 text-blue-600";
-  if (normalized.includes("interview"))
-    return "bg-purple-50 text-purple-600";
-  if (normalized.includes("event") || normalized.includes("drive"))
-    return "bg-orange-50 text-orange-600";
-  if (normalized.includes("achievement") || normalized.includes("success"))
+
+  if (status === "upcoming")
     return "bg-green-50 text-green-600";
-  if (normalized.includes("warning") || normalized.includes("error"))
+
+  if (status === "closing-soon")
+    return "bg-orange-50 text-orange-600";
+
+  if (status === "expired")
     return "bg-red-50 text-red-600";
+
+  const type = String(notification.type || "").toLowerCase();
+
+  if (type.includes("job"))
+    return "bg-blue-50 text-blue-600";
+
+  if (type.includes("drive"))
+    return "bg-green-50 text-green-600";
+
+  if (type.includes("interview"))
+    return "bg-purple-50 text-purple-600";
 
   return "bg-gray-100 text-gray-600";
 };
