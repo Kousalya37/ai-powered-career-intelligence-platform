@@ -26,6 +26,7 @@ const jobSchema = new mongoose.Schema(
     requiredSkills: [skillSchema],
     category: { type: String, default: "General", trim: true },
     postedAt: { type: Date, default: Date.now },
+    applicationDeadline: { type: Date, default: null },
     applyUrl: { type: String, default: "" },
     source: { type: String, enum: ["seed", "api"], default: "seed" },
     externalId: { type: String },
