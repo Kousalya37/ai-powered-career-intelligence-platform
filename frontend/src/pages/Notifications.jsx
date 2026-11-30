@@ -69,6 +69,24 @@ const getNotificationColor = (notification) => {
 
 const getNotificationId = (notification) =>
   notification._id || notification.id;
+const getDeadlineText = (deadline) => {
+  if (!deadline) return "Deadline not specified";
+
+  const difference = new Date(deadline).getTime() - Date.now();
+
+  if (Number.isNaN(difference)) return "Invalid deadline";
+
+  if (difference <= 0) return "Deadline passed";
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+  );
+
+  if (days > 0) return `${days} days ${hours} hours left`;
+
+  return `${hours} hours left`;
+};
 
 function Notifications() {
   const navigate = useNavigate();
