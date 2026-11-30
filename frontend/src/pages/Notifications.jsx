@@ -222,7 +222,7 @@ function Notifications() {
 
       await API.delete("/notifications");
 
-      setNotifications([]);
+      setNotifications((previous) => previous.filter((item) => item.source === "automatic"));
       toast.success("All notifications cleared.");
     } catch (error) {
       console.error("Clear notifications error:", error);
