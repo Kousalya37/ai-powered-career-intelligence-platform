@@ -241,9 +241,12 @@ function Notifications() {
   };
 
   const handleNotificationClick = async (notification) => {
-    if (!notification.isRead) {
-      await markAsRead(notification);
-    }
+   if (
+  notification.source !== "automatic" &&
+  !notification.isRead
+) {
+  await markAsRead(notification);
+}
 
     const link = notification.link || notification.actionUrl;
 
@@ -474,26 +477,29 @@ function Notifications() {
                   </button>
 
                   <div className="flex shrink-0 items-center gap-1">
-                    {!notification.isRead && (
+                    {notification.source !== "automatic" && (
+                    <div className="flex shrink-0 items-center gap-1">
+                      {!notification.isRead && (
+                        <button
+                          onClick={() => markAsRead(notification)}
+                          disabled={actionLoading === String(id)}
+                          title="Mark as read"
+                          className="rounded-lg p-2 text-gray-400 hover:bg-green-50 hover:text-green-600 disabled:opacity-50"
+                        >
+                          <Check size={18} />
+                        </button>
+                      )}
+                  
                       <button
-                        onClick={() => markAsRead(notification)}
+                        onClick={() => deleteNotification(id)}
                         disabled={actionLoading === String(id)}
-                        title="Mark as read"
-                        className="rounded-lg p-2 text-gray-400 hover:bg-green-50 hover:text-green-600 disabled:opacity-50"
+                        title="Delete notification"
+                        className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                       >
-                        <Check size={18} />
+                        <Trash2 size={17} />
                       </button>
-                    )}
-
-                    <button
-                      onClick={() => deleteNotification(id)}
-                      disabled={actionLoading === String(id)}
-                      title="Delete notification"
-                      className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
-                    >
-                      <Trash2 size={17} />
-                    </button>
-                  </div>
+                    </div>
+                  )}         
                 </div>
               );
             })}
