@@ -259,19 +259,23 @@ function Notifications() {
   };
 
   const handleNotificationClick = async (notification) => {
-   if (
-  notification.source !== "automatic" &&
-  !notification.isRead
-) {
-  await markAsRead(notification);
-}
+  if (
+    notification.source !== "automatic" &&
+    !notification.isRead
+  ) {
+    await markAsRead(notification);
+  }
 
-    const link = notification.link || notification.actionUrl;
+  const link = notification.applyUrl || notification.link || notification.actionUrl;
 
-    if (link && typeof link === "string" && link.startsWith("/")) {
+  if (link && typeof link === "string") {
+    if (link.startsWith("/")) {
       navigate(link);
+    } else if (/^https?:\/\//i.test(link)) {
+      window.open(link, "_blank", "noopener,noreferrer");
     }
-  };
+  }
+};
 
   const formatDate = (date) => {
     if (!date) return "Recently";
