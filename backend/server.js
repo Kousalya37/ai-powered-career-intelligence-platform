@@ -33,6 +33,7 @@ app.use("/api/jobs", require("./routes/jobRoutes"));
 app.use("/api/assessments", require("./routes/assessmentRoutes"));
 app.use("/api/certificates", require("./routes/certificateRoutes"));
 app.use("/api/drives", require("./routes/driveRoutes"));
+app.use("/api/notifications", require("./routes/notificationRoutes"));
 app.use("/api/support", require("./routes/supportRoutes"));
 app.use("/api/account", require("./routes/accountRoutes"));
 
