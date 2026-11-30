@@ -484,7 +484,34 @@ function Notifications() {
 
                     <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-400">
                       <span>{formatDate(notification.createdAt)}</span>
-
+                    
+                      {notification.deadline && (
+                        <span className="font-medium text-orange-600">
+                          Deadline: {formatDate(notification.deadline)}
+                          {" · "}
+                          {getDeadlineText(notification.deadline)}
+                        </span>
+                      )}
+                    
+                      {notification.status && notification.status !== "saved" && (
+                        <span
+                          className={`rounded-full px-2 py-1 font-medium ${
+                            notification.status === "recent"
+                              ? "bg-blue-50 text-blue-600"
+                              : notification.status === "upcoming"
+                              ? "bg-green-50 text-green-600"
+                              : notification.status === "closing-soon"
+                              ? "bg-orange-50 text-orange-600"
+                              : "bg-red-50 text-red-600"
+                          }`}
+                        >
+                          {notification.status === "closing-soon"
+                            ? "Closing Soon"
+                            : notification.status.charAt(0).toUpperCase() +
+                              notification.status.slice(1)}
+                        </span>
+                      )}
+                    
                       {notification.link && (
                         <span className="flex items-center gap-1 text-blue-600">
                           View details
