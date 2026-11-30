@@ -428,7 +428,7 @@ function Notifications() {
             {filteredNotifications.map((notification) => {
               const id = getNotificationId(notification);
               const Icon = getNotificationIcon(notification.type);
-
+              const notificationColor = getNotificationColor(notification);
               return (
                 <div
                   key={id}
@@ -437,9 +437,8 @@ function Notifications() {
                   }`}
                 >
                   <div
-                    className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${getNotificationColor(
-                      notification.type
-                    )}`}
+                    className={`mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${notificationColor
+                   }`}
                   >
                     <Icon size={21} />
                   </div>
